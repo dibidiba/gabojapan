@@ -1,36 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Plane, Map, Car, Shield, Phone, ChevronRight, Star, MapPin, CheckCircle, Mail, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { WinterSnow } from './components/WinterSnow';
 import './index.css';
 
 const heroImages = [
-  'sakura_fuji_composite.png',
-  'cherry-blossom.png',
-  'sakura_2.png',
-  'sakura_3.png',
-  'sakura_4.png'
+  'winter_fuji_hakone.jpg',
+  'winter_kawaguchiko_snow.jpg',
+  'winter_pagoda_snow.jpg',
+  'winter_onsen_snow.jpg',
+  'winter_tokyo_illumination.jpg',
 ];
-
-const SakuraPetals = () => {
-  return (
-    <div className="sakura-container">
-      {[...Array(30)].map((_, i) => (
-        <div
-          key={i}
-          className="petal"
-          style={{
-            left: `${Math.random() * 100}%`,
-            width: `${Math.random() * 10 + 8}px`,
-            height: `${Math.random() * 10 + 8}px`,
-            animationDuration: `${Math.random() * 8 + 7}s`,
-            animationDelay: `${Math.random() * 10}s`,
-            opacity: Math.random() * 0.5 + 0.3,
-          }}
-        />
-      ))}
-    </div>
-  );
-};
 
 function App() {
   const [scrolled, setScrolled] = useState(false);
@@ -98,18 +78,18 @@ function App() {
             <img
               key={src}
               src={src}
-              alt={`Japan Sakura Travel ${index + 1}`}
+              alt={`Japan Winter Travel ${index + 1}`}
               className={`hero-img ${index === currentImageIndex ? 'active' : ''}`}
             />
           ))}
           <div className="hero-overlay"></div>
-          <SakuraPetals />
+          <WinterSnow />
         </div>
 
         <div className="container hero-content animate-fade-in">
-          <span className="badge glass">🌸 프리미엄 일본 여행의 시작</span>
+          <span className="badge glass">❄️ 프리미엄 겨울 일본 여행의 시작</span>
           <h1 className="hero-title">
-            벚꽃 흩날리는 여행,<br />
+            하얀 눈과 빛이 어우러진 여행,<br />
             <span className="highlight">가보자재팬</span>이 함께합니다.
           </h1>
           <p className="hero-subtitle">
@@ -159,7 +139,7 @@ function App() {
             <div className="service-card">
               <div className="service-icon"><MapPin size={32} /></div>
               <h3>후지산 / 하코네 투어</h3>
-              <p>벚꽃과 어우러진 후지산의 절경, 따뜻한 하코네 온천을 전용차로 편안하게 즐기세요.</p>
+              <p>하얀 설경이 빛나는 후지산의 절경과 따뜻한 하코네 노천 온천을 전용차로 편안하게 즐기세요.</p>
             </div>
             <div className="service-card">
               <div className="service-icon"><Star size={32} /></div>
@@ -184,7 +164,7 @@ function App() {
               <li>
                 <div className="feature-list-icon"><Shield size={24} /></div>
                 <div>
-                  <h4 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <h4 style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                     합법적인 운행 및 안심보험
                     <span style={{ fontSize: '0.75rem', background: 'rgba(6, 199, 85, 0.1)', color: '#06C755', padding: '4px 10px', borderRadius: '20px', fontWeight: '800' }}>정식 인가</span>
                   </h4>
@@ -325,6 +305,7 @@ function App() {
         </div>
         <div className="footer-bottom">
           <p>© 2026 GaboJapan. All Rights Reserved.</p>
+          <p className="footer-tagline">도쿄 관광가이드・렌터카</p>
         </div>
       </footer>
 

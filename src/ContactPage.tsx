@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Plane, MapPin, Phone, Mail, Clock, ChevronRight, Send, CheckCircle } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
+import { WinterSnow } from './components/WinterSnow';
 
 function ContactPage() {
   const [scrolled, setScrolled] = useState(false);
@@ -90,8 +91,9 @@ function ContactPage() {
       {/* Contact Hero */}
       <section className="contact-hero">
         <div className="contact-hero-bg">
-          <img src="sakura_fuji_composite.png" alt="Contact Hero" className="contact-hero-img" />
+          <img src="winter_tokyo_illumination.jpg" alt="Contact Winter Hero" className="contact-hero-img" />
           <div className="contact-hero-overlay"></div>
+          <WinterSnow />
         </div>
         <div className="contact-hero-content">
           <h1 className="contact-hero-title">문의 및 예약하기</h1>
@@ -277,6 +279,7 @@ function ContactPage() {
         </div>
         <div className="footer-bottom">
           <p>© 2026 GaboJapan. All Rights Reserved.</p>
+          <p className="footer-tagline">도쿄 관광가이드・렌터카</p>
         </div>
       </footer>
     </div>
